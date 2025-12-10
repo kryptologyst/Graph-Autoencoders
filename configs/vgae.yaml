@@ -1,0 +1,37 @@
+# Model configuration for VGAE
+model:
+  encoder_type: "variational"
+  hidden_channels: 64
+  out_channels: 32
+  dropout: 0.0
+
+# Training configuration
+training:
+  epochs: 200
+  lr: 0.01
+  weight_decay: 5e-4
+  eval_freq: 10
+  batch_size: 1
+
+# Data configuration
+data:
+  dataset: "cora"
+  data_dir: "data"
+
+# Evaluation configuration
+evaluation:
+  num_neg_samples: 100
+  metrics: ["auc", "ap", "kl_loss"]
+
+# System configuration
+system:
+  seed: 42
+  device: "auto"
+  num_workers: 4
+
+# Logging configuration
+logging:
+  log_dir: "logs"
+  use_wandb: false
+  use_tensorboard: false
+  project_name: "graph-autoencoders-vgae"

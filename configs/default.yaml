@@ -1,0 +1,43 @@
+# Model configuration
+model:
+  encoder_type: "gcn"  # Options: gcn, gat, sage
+  hidden_channels: 64
+  out_channels: 32
+  num_layers: 2
+  dropout: 0.0
+
+# Training configuration
+training:
+  epochs: 100
+  lr: 0.01
+  weight_decay: 5e-4
+  eval_freq: 10
+  batch_size: 1  # Full graph training
+
+# Data configuration
+data:
+  dataset: "cora"  # Options: cora, synthetic
+  data_dir: "data"
+  synthetic:
+    num_nodes: 1000
+    num_edges: 2000
+    num_features: 16
+    num_classes: 7
+
+# Evaluation configuration
+evaluation:
+  num_neg_samples: 100
+  metrics: ["auc", "ap", "hits@1", "hits@3", "hits@10"]
+
+# System configuration
+system:
+  seed: 42
+  device: "auto"  # Options: auto, cuda, mps, cpu
+  num_workers: 4
+
+# Logging configuration
+logging:
+  log_dir: "logs"
+  use_wandb: false
+  use_tensorboard: false
+  project_name: "graph-autoencoders"
